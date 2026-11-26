@@ -162,4 +162,12 @@ public class MovimientoInventarioController {
 
         return ResponseEntity.ok(movimientoService.listarPorFechas(inicio, fin));
     }
+
+    @GetMapping("/recientes")
+    public ResponseEntity<List<MovimientoInventarioDtoResponse>> listarRecientes(){
+        return ResponseEntity.ok(movimientoService.listarRecientes());
+    }
+
+
+
 }

@@ -513,5 +513,19 @@ public class MovimientoInventarioServiceImpl
                 ))
                 .toList();
     }
+    @Override
+    public List<MovimientoInventarioDtoResponse> listarRecientes(){
+        return movimientoRepository.findTop10ByOrderByFechaDesc().stream().map(movimiento->mapper.entityToDto(
+                movimiento, detalleRepository.findByMovimientoId(movimiento.getId()))).toList();
+    }
+    @Override
+    public Map<String, Long> reporteMovimientos() {
+        Map<String, Long> reporte = new LinkedHashMap<>();
+        reporte.put("total", movimientoRepository.count());
+        reporte.put("Entradas", movimientoRepository.countByTipoMovimiento(TipoMovimiento.ENTRADA));
+        reporte.put("Salida", movimientoRepository.countByTipoMovimiento(TipoMovimiento.SALIDA));
+        reporte.put("Transferencia", movimientoRepository.countByTipoMovimiento(TipoMovimiento.TRANSFERENCIA));
+        return reporte;
+    }
 
 }

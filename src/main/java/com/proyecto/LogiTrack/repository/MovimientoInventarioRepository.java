@@ -25,4 +25,9 @@ public interface MovimientoInventarioRepository extends JpaRepository<Movimiento
             LocalDateTime fechaInicio,
             LocalDateTime fechaFin
     );
+
+    List<MovimientoInventario> findTop10ByOrderByFechaDesc();
+
+    long countByTipoMovimiento(TipoMovimiento tipoMovimiento);
+
 }

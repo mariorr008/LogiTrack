@@ -2,6 +2,7 @@ package com.proyecto.LogiTrack.controller;
 
 import com.proyecto.LogiTrack.dto.response.ResumenGeneralDtoResponse;
 import com.proyecto.LogiTrack.exception.ErrorResponse;
+import com.proyecto.LogiTrack.service.MovimientoInventarioService;
 import com.proyecto.LogiTrack.service.ReporteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -15,6 +16,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/reportes")
 @RequiredArgsConstructor
@@ -23,6 +26,8 @@ import org.springframework.web.bind.annotation.*;
 public class ReporteController {
 
     private final ReporteService reporteService;
+    private final MovimientoInventarioService movimientoService;
+
 
     @GetMapping("/resumen")
     @Operation(summary = "Obtener resumen general", description = "Requiere rol ADMIN.")
@@ -39,4 +44,10 @@ public class ReporteController {
 
         return ResponseEntity.ok(reporteService.obtenerResumenGeneral());
     }
+
+    @GetMapping("/movimientos")
+    public ResponseEntity<Map<String, Long>> reporteMovimientos(){
+        return ResponseEntity.ok(movimientoService.reporteMovimientos());
+    }
+
 }

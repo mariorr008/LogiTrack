@@ -7,6 +7,7 @@ import com.proyecto.LogiTrack.model.TipoMovimiento;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 public interface MovimientoInventarioService {
 
@@ -24,4 +25,9 @@ public interface MovimientoInventarioService {
             LocalDateTime fechaInicio,
             LocalDateTime fechaFin
     );
+
+    List<MovimientoInventarioDtoResponse> listarRecientes();
+
+    Map<String, Long> reporteMovimientos();
+
 }
