@@ -169,8 +169,8 @@ Ejemplo de configuración:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/logitrack
-spring.datasource.username=${DB_USERNAME}
-spring.datasource.password=${DB_PASSWORD}
+spring.datasource.username=${LOGITRACK_DB_USERNAME}
+spring.datasource.password=${LOGITRACK_DB_PASSWORD}
 ```
 
 El proyecto utiliza scripts SQL para la estructura y los datos iniciales de la base de datos.

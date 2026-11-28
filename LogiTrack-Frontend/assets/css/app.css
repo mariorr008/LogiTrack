@@ -6,3 +6,6 @@
 @media(max-width:420px){.stats-grid{grid-template-columns:1fr 1fr}.stat-label{font-size:10px}.stat-value{font-size:20px}.topbar-title{font-size:14px}.user-chip small{display:none}.user-chip strong{max-width:95px}.mini-stats span{font-size:9px}.mini-stats strong{font-size:17px}}
 
 .capacity-meter { display: block; width: 8rem; height: .5rem; margin-top: .3rem; accent-color: #315bb0; }
+
+.catalog-menu > summary { cursor: pointer; display: list-item; }
+.catalog-menu > button { padding-inline-start: 2rem; width: 100%; }

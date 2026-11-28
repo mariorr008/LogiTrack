@@ -1,7 +1,7 @@
 
 package com.proyecto.LogiTrack.controller;
 
-import com.proyecto.LogiTrack.dto.response.OpcionDto;
+import com.proyecto.LogiTrack.dto.response.OpcionDtoResponse;
 import com.proyecto.LogiTrack.dto.request.LoginRequest;
 import com.proyecto.LogiTrack.dto.request.RegistroRequest;
 import com.proyecto.LogiTrack.dto.response.LoginResponse;
@@ -114,12 +114,12 @@ public class AuthController {
     }
 
     @GetMapping("/responsables")
-    public List<OpcionDto> responsables() {
+    public List<OpcionDtoResponse> responsables() {
         return authService.responsablesActivos();
     }
 
     @GetMapping("/encargados")
-    public List<OpcionDto> encargados() {
+    public List<OpcionDtoResponse> encargados() {
         return authService.encargadosActivos();
     }
 }

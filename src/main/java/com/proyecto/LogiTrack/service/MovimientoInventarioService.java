@@ -11,7 +11,7 @@ import java.util.Map;
 
 public interface MovimientoInventarioService {
 
-    MovimientoInventarioDtoResponse registrar(MovimientoInventarioDtoRequest dto);
+    MovimientoInventarioDtoResponse registrar(MovimientoInventarioDtoRequest dto, String correo);
 
     List<MovimientoInventarioDtoResponse> listar();
 

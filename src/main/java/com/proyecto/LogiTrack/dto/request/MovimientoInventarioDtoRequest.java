@@ -22,9 +22,6 @@ public class MovimientoInventarioDtoRequest {
     @NotNull
     private TipoMovimiento tipoMovimiento;
 
-    @NotNull
-    private Integer usuarioResponsableId;
-
     private Integer bodegaOrigenId;
 
     private Integer bodegaDestinoId;

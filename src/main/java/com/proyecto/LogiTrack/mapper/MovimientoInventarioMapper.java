@@ -34,6 +34,9 @@ public class MovimientoInventarioMapper {
                         ? movimiento.getBodegaOrigen().getId() : null,
                 movimiento.getBodegaDestino() != null
                         ? movimiento.getBodegaDestino().getId() : null,
+                movimiento.getUsuarioResponsable().getNombre(),
+                movimiento.getBodegaOrigen() != null ? movimiento.getBodegaOrigen().getNombre() : null,
+                movimiento.getBodegaDestino() != null ? movimiento.getBodegaDestino().getNombre() : null,
                 detallesDto
         );
     }

@@ -22,6 +22,9 @@ public class MovimientoInventarioDtoResponse {
     private Integer usuarioResponsableId;
     private Integer bodegaOrigenId;
     private Integer bodegaDestinoId;
+    private String usuarioResponsableNombre;
+    private String bodegaOrigenNombre;
+    private String bodegaDestinoNombre;
     private List<DetalleMovimientoDtoResponse> detalles;
 
     @Getter

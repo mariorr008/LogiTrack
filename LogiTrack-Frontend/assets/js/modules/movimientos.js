@@ -12,8 +12,8 @@ async function renderMovements() {
       <td class="table-id">#${x.id}</td>
       <td>${pill(x.tipoMovimiento)}</td>
       <td>${formatDate(x.fecha)}</td>
-      <td>${x.bodegaOrigenId ?? "—"}</td>
-      <td>${x.bodegaDestinoId ?? "—"}</td>
+      <td>${escapeHtml(x.bodegaOrigenNombre ?? "—")}</td>
+      <td>${escapeHtml(x.bodegaDestinoNombre ?? "—")}</td>
       <td>${(x.detalles || []).length} producto(s)</td>
       <td>
         <button class="icon-btn" title="Ver detalles" onclick="showMovement(${x.id})">
@@ -68,8 +68,8 @@ async function filterMovements() {
         <td class="table-id">#${x.id}</td>
         <td>${pill(x.tipoMovimiento)}</td>
         <td>${formatDate(x.fecha)}</td>
-        <td>${x.bodegaOrigenId ?? "—"}</td>
-        <td>${x.bodegaDestinoId ?? "—"}</td>
+        <td>${escapeHtml(x.bodegaOrigenNombre ?? "—")}</td>
+        <td>${escapeHtml(x.bodegaDestinoNombre ?? "—")}</td>
         <td>${(x.detalles || []).length} producto(s)</td>
         <td>
           <button class="icon-btn" onclick="showMovement(${x.id})">
@@ -90,7 +90,7 @@ async function filterMovements() {
 }
 
 async function openMovementModal() {
-  const [warehouses, products, inventory, people] = await catalogs("bodegas", "productos", "inventarios", "auth/responsables");
+  const [warehouses, products, inventory] = await catalogs("bodegas", "productos", "inventarios");
   state.modal = { type: "movement" };
 
   document.getElementById("modalTitle").textContent =
@@ -106,12 +106,6 @@ async function openMovementModal() {
           <option value="SALIDA">Salida</option>
           <option value="TRANSFERENCIA">Transferencia</option>
         </select>
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label">Usuario responsable</label>
-        <select aria-label="usuarioResponsable" class="form-select" name="usuarioResponsableId" required>${options(people)}</select>
-
       </div>
 
       <div class="col-md-6">
@@ -211,8 +205,9 @@ async function showMovement(id) {
       <div class="detail-summary">
         <div><span>Tipo</span>${pill(x.tipoMovimiento)}</div>
         <div><span>Fecha</span><strong>${formatDate(x.fecha)}</strong></div>
-        <div><span>Bodega origen</span><strong>${x.bodegaOrigenId ?? "—"}</strong></div>
-        <div><span>Bodega destino</span><strong>${x.bodegaDestinoId ?? "—"}</strong></div>
+        <div><span>Registrado por</span><strong>${escapeHtml(x.usuarioResponsableNombre ?? "—")}</strong></div>
+        <div><span>Bodega origen</span><strong>${escapeHtml(x.bodegaOrigenNombre ?? "—")}</strong></div>
+        <div><span>Bodega destino</span><strong>${escapeHtml(x.bodegaDestinoNombre ?? "—")}</strong></div>
       </div>
 
       ${table(

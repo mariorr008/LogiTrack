@@ -39,17 +39,12 @@ public class MovimientoInventarioServiceImpl
 
     @Override
     public MovimientoInventarioDtoResponse registrar(
-            MovimientoInventarioDtoRequest dto) {
+            MovimientoInventarioDtoRequest dto, String correo) {
 
         validarDetalles(dto);
 
-        Persona responsable = personaRepository.findById(
-                dto.getUsuarioResponsableId()
-        ).orElseThrow(() ->
-                new ResourceNotFoundException(
-                        "No se encontró el usuario responsable con ID: "
-                                + dto.getUsuarioResponsableId()
-                ));
+        Persona responsable = personaRepository.findByCorreo(correo)
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario autenticado no encontrado"));
 
         MovimientoInventario movimiento = new MovimientoInventario();
         movimiento.setFecha(LocalDateTime.now());

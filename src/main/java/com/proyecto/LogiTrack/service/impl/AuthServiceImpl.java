@@ -1,7 +1,7 @@
 
 package com.proyecto.LogiTrack.service.impl;
 
-import com.proyecto.LogiTrack.dto.response.OpcionDto;
+import com.proyecto.LogiTrack.dto.response.OpcionDtoResponse;
 import com.proyecto.LogiTrack.dto.request.LoginRequest;
 import com.proyecto.LogiTrack.dto.request.RegistroRequest;
 import com.proyecto.LogiTrack.dto.response.EmpleadoPendienteDtoResponse;
@@ -146,17 +146,17 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<OpcionDto> responsablesActivos() {
+    public List<OpcionDtoResponse> responsablesActivos() {
         return personaRepository.findAll().stream()
                 .filter(p -> p.getEstado() == EstadoPersona.ACTIVO)
-                .map(p -> new OpcionDto(p.getId(), p.getNombre())).toList();
+                .map(p -> new OpcionDtoResponse(p.getId(), p.getNombre())).toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<OpcionDto> encargadosActivos() {
+    public List<OpcionDtoResponse> encargadosActivos() {
         return encargadoRepository.findAll().stream()
                 .filter(e -> e.getPersona().getEstado() == EstadoPersona.ACTIVO)
-                .map(e -> new OpcionDto(e.getId(), e.getPersona().getNombre())).toList();
+                .map(e -> new OpcionDtoResponse(e.getId(), e.getPersona().getNombre())).toList();
     }
 }

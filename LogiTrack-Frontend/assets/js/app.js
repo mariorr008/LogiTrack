@@ -141,7 +141,6 @@ async function saveModal() {
 
       const body = {
         tipoMovimiento: values.tipoMovimiento,
-        usuarioResponsableId: Number(values.usuarioResponsableId),
         bodegaOrigenId: values.bodegaOrigenId
           ? Number(values.bodegaOrigenId)
           : null,

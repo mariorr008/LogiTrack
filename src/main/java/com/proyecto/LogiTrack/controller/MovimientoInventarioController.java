@@ -24,6 +24,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -39,7 +40,7 @@ public class MovimientoInventarioController {
     @Operation(summary = "Registrar movimiento", description = "Requiere rol ADMIN o EMPLEADO.")
     @RequestBody(required = true, description = "Tipo, responsable, bodegas y detalles del movimiento.",
             content = @Content(schema = @Schema(implementation = MovimientoInventarioDtoRequest.class),
-                    examples = @ExampleObject(value = "{\"tipoMovimiento\":\"ENTRADA\",\"usuarioResponsableId\":2,\"bodegaOrigenId\":null,\"bodegaDestinoId\":1,\"detalles\":[{\"productoId\":3,\"cantidad\":10}]}")))
+                    examples = @ExampleObject(value = "{\"tipoMovimiento\":\"ENTRADA\",\"bodegaOrigenId\":null,\"bodegaDestinoId\":1,\"detalles\":[{\"productoId\":3,\"cantidad\":10}]}")))
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Movimiento registrado.",
                     content = @Content(schema = @Schema(implementation = MovimientoInventarioDtoResponse.class),
@@ -56,9 +57,9 @@ public class MovimientoInventarioController {
                     content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
     public ResponseEntity<MovimientoInventarioDtoResponse> registrar(
-            @Valid @org.springframework.web.bind.annotation.RequestBody MovimientoInventarioDtoRequest dto) {
+            @Valid @org.springframework.web.bind.annotation.RequestBody MovimientoInventarioDtoRequest dto, Principal principal) {
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(movimientoService.registrar(dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(movimientoService.registrar(dto, principal.getName()));
     }
 
     @GetMapping
