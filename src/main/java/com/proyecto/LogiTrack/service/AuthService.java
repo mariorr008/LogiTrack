@@ -1,6 +1,7 @@
 
 package com.proyecto.LogiTrack.service;
 
+import com.proyecto.LogiTrack.dto.response.OpcionDto;
 import com.proyecto.LogiTrack.dto.request.LoginRequest;
 import com.proyecto.LogiTrack.dto.request.RegistroRequest;
 import com.proyecto.LogiTrack.dto.response.LoginResponse;
@@ -16,4 +17,7 @@ public interface AuthService {
     List<EmpleadoPendienteDtoResponse> listarEmpleadosPendientes();
 
     void activarEmpleado(Integer id);
+
+    List<OpcionDto> responsablesActivos();
+    List<OpcionDto> encargadosActivos();
 }
