@@ -108,6 +108,11 @@ const API = {
             body: JSON.stringify(body)
         }),
 
+    employees: () => apiFetch("/auth/empleados"),
+    deactivateEmployee: id => apiFetch(`/auth/empleados/${id}/desactivar`, { method: "PUT" }),
+    reactivateEmployee: id => apiFetch(`/auth/empleados/${id}/reactivar`, { method: "PUT" }),
+    rejectEmployee: id => apiFetch(`/auth/empleados/${id}/solicitud`, { method: "DELETE" }),
+
     pendingEmployees: () =>
         apiFetch("/auth/pendientes"),
 

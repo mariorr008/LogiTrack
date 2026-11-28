@@ -6,7 +6,7 @@ import com.proyecto.LogiTrack.dto.request.LoginRequest;
 import com.proyecto.LogiTrack.dto.request.RegistroRequest;
 import com.proyecto.LogiTrack.dto.response.LoginResponse;
 import com.proyecto.LogiTrack.dto.response.RegistroResponse;
-import com.proyecto.LogiTrack.dto.response.EmpleadoPendienteDtoResponse;
+import com.proyecto.LogiTrack.dto.response.EmpleadoDtoResponse;
 import com.proyecto.LogiTrack.exception.ErrorResponse;
 import com.proyecto.LogiTrack.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -95,9 +95,9 @@ public class AuthController {
     // Listar empleados pendientes de activación
     @GetMapping("/pendientes")
     @Operation(summary = "Listar empleados pendientes", description = "Obtiene los empleados que esperan activación.")
-    public ResponseEntity<List<EmpleadoPendienteDtoResponse>> listarEmpleadosPendientes() {
+    public ResponseEntity<List<EmpleadoDtoResponse>> listarEmpleadosPendientes() {
 
-        List<EmpleadoPendienteDtoResponse> empleados =
+        List<EmpleadoDtoResponse> empleados =
                 authService.listarEmpleadosPendientes();
 
         return ResponseEntity.ok(empleados);
@@ -111,6 +111,29 @@ public class AuthController {
         authService.activarEmpleado(id);
 
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/empleados")
+    public List<EmpleadoDtoResponse> listarEmpleados() {
+        return authService.listarEmpleados();
+    }
+
+    @PutMapping("/empleados/{id}/desactivar")
+    public ResponseEntity<Void> desactivarEmpleado(@PathVariable Integer id) {
+        authService.desactivarEmpleado(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/empleados/{id}/reactivar")
+    public ResponseEntity<Void> reactivarEmpleado(@PathVariable Integer id) {
+        authService.reactivarEmpleado(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/empleados/{id}/solicitud")
+    public ResponseEntity<Void> rechazarSolicitud(@PathVariable Integer id) {
+        authService.rechazarSolicitud(id);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/responsables")

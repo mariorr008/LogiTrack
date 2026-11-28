@@ -4,7 +4,7 @@ package com.proyecto.LogiTrack.service.impl;
 import com.proyecto.LogiTrack.dto.response.OpcionDtoResponse;
 import com.proyecto.LogiTrack.dto.request.LoginRequest;
 import com.proyecto.LogiTrack.dto.request.RegistroRequest;
-import com.proyecto.LogiTrack.dto.response.EmpleadoPendienteDtoResponse;
+import com.proyecto.LogiTrack.dto.response.EmpleadoDtoResponse;
 import com.proyecto.LogiTrack.dto.response.LoginResponse;
 import com.proyecto.LogiTrack.model.Admin;
 import com.proyecto.LogiTrack.model.Encargado;
@@ -107,11 +107,18 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<EmpleadoPendienteDtoResponse> listarEmpleadosPendientes() {
+    public List<EmpleadoDtoResponse> listarEmpleadosPendientes() {
 
+        return listarEmpleados().stream()
+                .filter(e -> EstadoPersona.PENDIENTE.name().equals(e.estado()))
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmpleadoDtoResponse> listarEmpleados() {
         return encargadoRepository.findAll().stream()
-                .filter(e -> e.getPersona().getEstado() == EstadoPersona.PENDIENTE)
-                .map(e -> new EmpleadoPendienteDtoResponse(
+                .map(e -> new EmpleadoDtoResponse(
                         e.getPersona().getId(),
                         e.getPersona().getNombre(),
                         e.getPersona().getCorreo(),
@@ -126,22 +133,38 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void activarEmpleado(Integer id) {
 
-        Encargado encargado = encargadoRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Empleado no encontrado")
-                );
+        empleadoEnEstado(id, EstadoPersona.PENDIENTE).getPersona().setEstado(EstadoPersona.ACTIVO);
+    }
 
-        Persona persona = encargado.getPersona();
+    @Override
+    @Transactional
+    public void desactivarEmpleado(Integer id) {
+        empleadoEnEstado(id, EstadoPersona.ACTIVO).getPersona().setEstado(EstadoPersona.INACTIVO);
+    }
 
-        if (persona.getEstado() != EstadoPersona.PENDIENTE) {
-            throw new IllegalArgumentException(
-                    "El empleado no tiene una cuenta pendiente"
-            );
+    @Override
+    @Transactional
+    public void reactivarEmpleado(Integer id) {
+        empleadoEnEstado(id, EstadoPersona.INACTIVO).getPersona().setEstado(EstadoPersona.ACTIVO);
+    }
+
+    @Override
+    @Transactional
+    public void rechazarSolicitud(Integer id) {
+        Encargado pendiente = empleadoEnEstado(id, EstadoPersona.PENDIENTE);
+        Persona persona = pendiente.getPersona();
+        encargadoRepository.delete(pendiente);
+        encargadoRepository.flush();
+        personaRepository.delete(persona);
+    }
+
+    private Encargado empleadoEnEstado(Integer id, EstadoPersona esperado) {
+        Encargado empleado = encargadoRepository.bloquearEmpleado(id)
+                .orElseThrow(() -> new IllegalArgumentException("Empleado no encontrado"));
+        if (empleado.getPersona().getEstado() != esperado) {
+            throw new IllegalArgumentException("La cuenta debe estar en estado " + esperado);
         }
-
-        persona.setEstado(EstadoPersona.ACTIVO);
-
-        personaRepository.save(persona);
+        return empleado;
     }
 
     @Override

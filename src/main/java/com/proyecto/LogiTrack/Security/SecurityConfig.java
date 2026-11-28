@@ -94,6 +94,7 @@ public class SecurityConfig {
                         .hasRole("ADMIN")
 
                         .requestMatchers(
+                                "/auth/empleados", "/auth/empleados/**",
                                 "/auth/pendientes",
                                 "/auth/*/activar"
                         ).hasRole("ADMIN")

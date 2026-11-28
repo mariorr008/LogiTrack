@@ -1,6 +1,6 @@
 package com.proyecto.LogiTrack.dto.response;
 
-public record EmpleadoPendienteDtoResponse(
+public record EmpleadoDtoResponse(
         Integer id,
         String nombre,
         String correo,
