@@ -1,6 +1,7 @@
 
 package com.proyecto.LogiTrack.service.impl;
 
+import com.proyecto.LogiTrack.dto.response.KardexDtoResponse;
 import com.proyecto.LogiTrack.dto.request.MovimientoInventarioDtoRequest;
 import com.proyecto.LogiTrack.dto.response.MovimientoInventarioDtoResponse;
 import com.proyecto.LogiTrack.exception.BusinessRuleException;
@@ -37,6 +38,12 @@ public class MovimientoInventarioServiceImpl
     private final PersonaRepository personaRepository;
     private final MovimientoInventarioMapper mapper;
     private final AuditoriaService auditoriaService;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<KardexDtoResponse> consultarKardex(Integer bodegaId, Integer productoId) {
+        return detalleRepository.consultarKardex(bodegaId, productoId);
+    }
 
     @Override
     @Transactional(isolation = Isolation.READ_COMMITTED)

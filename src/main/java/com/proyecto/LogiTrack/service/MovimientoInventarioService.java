@@ -1,6 +1,7 @@
 
 package com.proyecto.LogiTrack.service;
 
+import com.proyecto.LogiTrack.dto.response.KardexDtoResponse;
 import com.proyecto.LogiTrack.dto.request.MovimientoInventarioDtoRequest;
 import com.proyecto.LogiTrack.dto.response.MovimientoInventarioDtoResponse;
 import com.proyecto.LogiTrack.model.TipoMovimiento;
@@ -10,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 
 public interface MovimientoInventarioService {
+
+    List<KardexDtoResponse> consultarKardex(Integer bodegaId, Integer productoId);
 
     MovimientoInventarioDtoResponse registrar(MovimientoInventarioDtoRequest dto, String correo);
 

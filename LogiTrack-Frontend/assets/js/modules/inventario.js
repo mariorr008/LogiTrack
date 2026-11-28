@@ -1,3 +1,4 @@
+import { abrirKardex } from "./kardex.js";
 import { state, root, modal, pageHeading, table, pill } from "../shared.js";
 import { catalogs, options } from "../choices.js";
 
@@ -18,6 +19,7 @@ async function renderInventories() {
       <td>${escapeHtml(x.bodegaNombre)} <small class="d-block text-muted">#${x.bodegaId}</small></td>
       <td><strong>${x.stock}</strong></td>
       <td>${pill(x.estado)}</td>
+      <td><button class="btn btn-sm btn-outline-primary" data-kardex="${x.id}">Ver historial</button></td>
     </tr>
   `);
 
@@ -52,7 +54,7 @@ async function renderInventories() {
         </div>
         <button class="btn btn-sm btn-outline-primary" onclick="navigate('inventarios')">Actualizar</button>
       </div>
-      ${table(["ID", "Producto", "Bodega", "Stock", "Estado"], rows)}
+      ${table(["ID", "Producto", "Bodega", "Stock", "Estado", "Historial"], rows)}
     </section>
 
     <section class="panel-card mt-4">
@@ -65,6 +67,12 @@ async function renderInventories() {
       ${table(["Producto", "Bodega", "Stock", "Estado"], lowRows, "No hay alertas de stock bajo.")}
     </section>
   `;
+  root.querySelectorAll("[data-kardex]").forEach(button => {
+    button.addEventListener("click", () => {
+      const registro = data.find(item => item.id === Number(button.dataset.kardex));
+      abrirKardex(registro);
+    });
+  });
 }
 
 async function openInventoryModal() {

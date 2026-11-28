@@ -148,6 +148,9 @@ const API = {
 
     // MOVIMIENTOS
 
+    kardex: (bodegaId, productoId) =>
+        apiFetch("/movimientos/kardex?" + new URLSearchParams({ bodegaId, productoId })),
+
     movementsByType: (type) =>
         apiFetch(`/movimientos/tipo/${encodeURIComponent(type)}`),
 

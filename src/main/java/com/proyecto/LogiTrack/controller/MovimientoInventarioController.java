@@ -1,5 +1,6 @@
 package com.proyecto.LogiTrack.controller;
 
+import com.proyecto.LogiTrack.dto.response.KardexDtoResponse;
 import com.proyecto.LogiTrack.dto.request.MovimientoInventarioDtoRequest;
 import com.proyecto.LogiTrack.dto.response.MovimientoInventarioDtoResponse;
 import com.proyecto.LogiTrack.exception.ErrorResponse;
@@ -35,6 +36,13 @@ import java.util.List;
 public class MovimientoInventarioController {
 
     private final MovimientoInventarioService movimientoService;
+
+    @GetMapping("/kardex")
+    @Operation(summary = "Consultar movimientos de un producto en una bodega")
+    public List<KardexDtoResponse> consultarKardex(@RequestParam Integer bodegaId,
+                                                   @RequestParam Integer productoId) {
+        return movimientoService.consultarKardex(bodegaId, productoId);
+    }
 
     @PostMapping
     @Operation(summary = "Registrar movimiento", description = "Requiere rol ADMIN o EMPLEADO.")
