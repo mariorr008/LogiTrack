@@ -16,6 +16,7 @@ import com.proyecto.LogiTrack.repository.InventarioBodegaRepository;
 import com.proyecto.LogiTrack.service.InventarioBodegaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -31,9 +32,10 @@ public class InventarioBodegaServiceImpl implements InventarioBodegaService {
     private final InventarioBodegaMapper inventarioMapper;
 
     @Override
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public InventarioBodegaDtoResponse guardar(InventarioBodegaDtoRequest dto) {
 
-        Bodega bodega = bodegaRepository.findById(dto.bodegaId())
+        Bodega bodega = bodegaRepository.bloquearPorId(dto.bodegaId())
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "No se encontró la bodega con ID: " + dto.bodegaId()
                 ));

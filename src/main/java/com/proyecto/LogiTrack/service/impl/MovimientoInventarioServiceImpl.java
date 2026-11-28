@@ -12,6 +12,7 @@ import com.proyecto.LogiTrack.service.AuditoriaService;
 import com.proyecto.LogiTrack.service.MovimientoInventarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -38,6 +39,7 @@ public class MovimientoInventarioServiceImpl
     private final AuditoriaService auditoriaService;
 
     @Override
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public MovimientoInventarioDtoResponse registrar(
             MovimientoInventarioDtoRequest dto, String correo) {
 
@@ -61,7 +63,7 @@ public class MovimientoInventarioServiceImpl
 
             validarEntrada(dto);
 
-            destino = buscarBodega(dto.getBodegaDestinoId());
+            destino = bloquearBodega(dto.getBodegaDestinoId());
             validarCapacidad(destino, dto);
 
             for (var detalle : dto.getDetalles()) {
@@ -81,7 +83,7 @@ public class MovimientoInventarioServiceImpl
 
             validarSalida(dto);
 
-            origen = buscarBodega(dto.getBodegaOrigenId());
+            origen = bloquearBodega(dto.getBodegaOrigenId());
 
             for (var detalle : dto.getDetalles()) {
                 Producto producto = buscarProducto(detalle.getProductoId());
@@ -108,14 +110,16 @@ public class MovimientoInventarioServiceImpl
 
             validarTransferencia(dto);
 
-            origen = buscarBodega(dto.getBodegaOrigenId());
-            destino = buscarBodega(dto.getBodegaDestinoId());
-
-            if (origen.getId().equals(destino.getId())) {
-                throw new BusinessRuleException(
-                        "La bodega de origen y destino deben ser diferentes"
-                );
+            int idOrigen = dto.getBodegaOrigenId();
+            int idDestino = dto.getBodegaDestinoId();
+            if (idOrigen == idDestino) {
+                throw new BusinessRuleException("La bodega de origen y destino deben ser diferentes");
             }
+            // Las transferencias inversas deben adquirir los dos bloqueos en el mismo orden.
+            Bodega primera = bloquearBodega(Math.min(idOrigen, idDestino));
+            Bodega segunda = bloquearBodega(Math.max(idOrigen, idDestino));
+            origen = idOrigen < idDestino ? primera : segunda;
+            destino = idOrigen < idDestino ? segunda : primera;
 
             validarCapacidad(destino, dto);
 
@@ -339,9 +343,9 @@ public class MovimientoInventarioServiceImpl
         }
     }
 
-    private Bodega buscarBodega(Integer id) {
+    private Bodega bloquearBodega(Integer id) {
 
-        return bodegaRepository.findById(id)
+        return bodegaRepository.bloquearPorId(id)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 "No se encontró la bodega con ID: " + id
